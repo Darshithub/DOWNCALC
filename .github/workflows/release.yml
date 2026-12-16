@@ -1,0 +1,33 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish Release with Universal APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="v1.0.0"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" releases/DownCalc-v1.0.0-universal.apk --clobber
+          else
+            gh release create "$TAG" releases/DownCalc-v1.0.0-universal.apk \
+              --title "DownCalc $TAG" \
+              --notes "Universal Android APK for Android 7.0+ (API 24+): arm64-v8a, armeabi-v7a, x86, x86_64."
+          fi
