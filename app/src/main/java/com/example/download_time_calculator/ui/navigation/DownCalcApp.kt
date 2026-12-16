@@ -1,5 +1,6 @@
 package com.example.download_time_calculator.ui.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
@@ -20,6 +21,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -32,6 +36,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.download_time_calculator.domain.model.CalculationMode
+import com.example.download_time_calculator.ui.components.SplashIntroOverlay
 import com.example.download_time_calculator.ui.components.triggerIfEnabled
 import com.example.download_time_calculator.ui.screens.CalculatorsHubScreen
 import com.example.download_time_calculator.ui.screens.HistoryScreen
@@ -81,9 +86,11 @@ fun DownCalcApp(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     val haptics = LocalHapticFeedback.current
+    var showSplash by rememberSaveable { mutableStateOf(true) }
 
     DownCalcTheme(darkTheme = prefs.darkTheme) {
-        Scaffold(
+        Box(modifier = Modifier.fillMaxSize()) {
+            Scaffold(
             modifier = Modifier.fillMaxSize(),
             containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background,
             contentWindowInsets = WindowInsets.safeDrawing,
@@ -243,6 +250,12 @@ fun DownCalcApp(
                     )
                 }
             }
+        }
+
+            SplashIntroOverlay(
+                visible = showSplash,
+                onFinished = { showSplash = false }
+            )
         }
     }
 }

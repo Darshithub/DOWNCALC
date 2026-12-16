@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,13 +59,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.download_time_calculator.R
 import com.example.download_time_calculator.domain.engine.NumberFormatter
 import com.example.download_time_calculator.domain.model.DownloadTimeResult
 import com.example.download_time_calculator.domain.model.FileSizePreset
@@ -128,17 +133,31 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "DownCalc",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = DownCalcTheme.colors.primaryText
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.downcalc_logo),
+                        contentDescription = "DownCalc Logo",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
                     )
-                    Text(
-                        text = "Know Before You Download.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = DownCalcTheme.colors.secondaryText
-                    )
+                    Column {
+                        Text(
+                            text = "DownCalc",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = DownCalcTheme.colors.primaryText
+                        )
+                        Text(
+                            text = "Know Before You Download.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = DownCalcTheme.colors.secondaryText
+                        )
+                    }
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 UnitSystemBadge(

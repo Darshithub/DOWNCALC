@@ -22,12 +22,13 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            TAG="v1.0.0"
+            TAG="v1.1.0"
           fi
+          APK_FILE=$(ls releases/DownCalc-*-universal.apk | sort -V | tail -n 1)
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" releases/DownCalc-v1.0.0-universal.apk --clobber
+            gh release upload "$TAG" "$APK_FILE" --clobber
           else
-            gh release create "$TAG" releases/DownCalc-v1.0.0-universal.apk \
+            gh release create "$TAG" "$APK_FILE" \
               --title "DownCalc $TAG" \
               --notes "Universal Android APK for Android 7.0+ (API 24+): arm64-v8a, armeabi-v7a, x86, x86_64."
           fi

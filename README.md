@@ -6,7 +6,7 @@ DownCalc is an offline-first Android application built with Kotlin, Jetpack Comp
 
 ## Download APK (All Android Devices)
 
-- **Universal APK:** [DownCalc-v1.0.0-universal.apk](releases/DownCalc-v1.0.0-universal.apk)
+- **Universal APK:** [DownCalc-v1.1.0-universal.apk](releases/DownCalc-v1.1.0-universal.apk)
 - **Supported Android Versions:** Android 7.0 (API 24) and higher
 - **Supported Architectures:** Universal (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`)
 - **Permissions:** Works 100% offline — no internet permission, no ads, no tracking
