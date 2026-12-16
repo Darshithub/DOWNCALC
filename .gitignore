@@ -1,0 +1,44 @@
+# Built application files (exclude app/build; universal release APK is in /releases)
+*.ap_
+/build
+**/build/
+
+# Gradle & Android Studio local config (contains local SDK paths)
+.gradle/
+local.properties
+
+# Keystores, signing configs, API keys, and environment secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+keystore.properties
+signing.properties
+secrets.properties
+secret.properties
+.env
+.env.*
+google-services.json
+firebase-*.json
+*service-account*.json
+
+# IntelliJ / Android Studio IDE files
+*.iml
+.idea/
+
+# Native build & profiling artifacts
+.externalNativeBuild/
+.cxx/
+captures/
+*.hprof
+
+# Logs, temporary files, and OS metadata
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
